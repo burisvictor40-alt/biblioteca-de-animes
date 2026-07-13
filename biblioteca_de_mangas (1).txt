@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct mangaka {
+    char nome_mangaka[30]; // nome do criador do mangá.
+    int ano_criacao; // ano de criação da obra.
+};
+
+struct genero {
+    char publico_alvo[20]; // Determina o público alvo, seria para jovens, meninas ou adultos;
+    float numero_vendas; // Quatidade de vendas da obra em seu lançamento;
+};
+
+struct mangas {
+   	int volume; // número do volume do mangá;
+    char nome_obra[30]; // nome da obra(anime);
+    struct mangaka autor; // criação de um campo de dado autor dentro da struct mangaka;
+    struct genero genero_obra; // crição de um campo de dado genero_obra dentro da struct genero;
+};
+
+void mostrar_mangas(struct mangas vetor[], int tamanho) {
+    int i; 
+
+    printf("\n");
+    for(i = 0; i < tamanho; i++) {
+        
+		printf("Nome do mangá: %s | Volume da obra: %d\n", vetor[i].nome_obra, vetor[i].volume);
+        printf("Nome do mangaká: %s | Ano de lançamento da obra: %d\n", vetor[i].autor.nome_mangaka, vetor[i].autor.ano_criacao);
+        printf("Público alvo: %s | Número de vendas: %.0f\n\n", vetor[i].genero_obra, vetor[i].genero_obra.numero_vendas);
+        printf("--------------------------------------------\n");
+    }
+    printf("\n");
+}
+
+void filtrar_por_volume(struct mangas vetor[], int tamanho) {
+	for(int i = 0; i < tamanho - 1; i++) {
+		int menorVolume = i;
+		for (int j = i + 1; j < tamanho; j++) {
+			if(vetor[j].volume < vetor[menorVolume].volume) {
+				menorVolume = j;
+			}
+		}
+		struct mangas temp = vetor[i];
+        vetor[i] = vetor[menorVolume];
+        vetor[menorVolume] = temp;
+	}
+		
+}
+	
+int main() {
+	struct mangas lista[5] = {
+	{43, "Naruto", {"Masashi Kishimoto", 1999}, {"Shonen", 250000000}},
+	{21, " Demon Slayer", {"Koyoharu Gotouge", 2016}, {"Shonen", 260000000}},
+	{26, "Jujutsu Kaisen", {"Gege Akutami", 2018}, {"Shonen", 150000000}},
+	{1, "Frieren", {"Kanehito Yamada", 2020}, {"Seinen", 35000000}},
+	{29, "Hunter x Hunter", {"Yoshihiro Togashi", 1998}, {"Shonen", 84000000}}
+};
+
+	printf("--BIBLIOTECA DE MANGÁS--\n");
+	mostrar_mangas(lista, 5);
+	
+	filtrar_por_volume(lista,5);
+	
+	printf("--BIBLIOTECA DE MANGÁS ORDENADA PELO VOLUME DA OBRA--\n");
+	mostrar_mangas(lista, 5);
+	
+	return 0;
+}
+
